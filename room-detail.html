@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room Detail | Aurelia Hotel</title>
+  <meta name="description" content="View a selected Aurelia Hotel room and start a simulated booking.">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="room-detail">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span>Aurelia</span><small>Hotel</small></a>
+    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">Menu</button>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a class="active" href="rooms.html">Rooms</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+      <a class="nav-cta" href="rooms.html">Book Now</a>
+    </nav>
+  </header>
+
+  <main class="section">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="rooms.html">Rooms</a><span>Ocean View Room</span></nav>
+    <section class="room-detail" data-room-detail></section>
+    <section class="detail-tabs">
+      <a class="active" href="#description">Description</a>
+      <a href="#facilities">Facilities</a>
+      <a href="#policies">Policies</a>
+    </section>
+    <section id="description" class="copy-block">
+      <h2>Description</h2>
+      <p>Enjoy the tranquil beauty of the coast in a room designed for deep rest. Soft textures, warm light and attentive service create an effortless stay from arrival to departure.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>Aurelia Hotel</strong><p>A fictional boutique hotel website for booking-flow testing.</p></div>
+    <nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="contact.html">Contact</a></nav>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

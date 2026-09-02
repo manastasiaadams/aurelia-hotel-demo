@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Booking Summary | Aurelia Hotel</title>
+  <meta name="description" content="Review your simulated Aurelia Hotel booking.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="booking-summary">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span>Aurelia</span><small>Hotel</small></a>
+    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">Menu</button>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+      <a class="nav-cta" href="rooms.html">Book Now</a>
+    </nav>
+  </header>
+
+  <main class="section checkout-layout">
+    <section>
+      <p class="eyebrow">My Booking</p>
+      <h1>Booking Summary</h1>
+      <div class="summary-card" data-booking-summary></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>Aurelia Hotel</strong><p>A fictional boutique hotel website for booking-flow testing.</p></div>
+    <nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="contact.html">Contact</a></nav>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

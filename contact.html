@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Aurelia Hotel</title>
+  <meta name="description" content="Contact the Aurelia Hotel reservations team.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="contact">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span>Aurelia</span><small>Hotel</small></a>
+    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">Menu</button>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="news.html">News</a>
+      <a class="active" href="contact.html">Contact</a>
+      <a class="nav-cta" href="rooms.html">Book Now</a>
+    </nav>
+  </header>
+
+  <main class="section">
+    <section class="contact-layout">
+      <div>
+        <p class="eyebrow">Contact Us</p>
+        <h1>We're Here to Help</h1>
+        <div class="contact-stack">
+          <article><span>Aurelia Hotel</span><p>88 Ocean Avenue<br>Demo City, CA 90001</p></article>
+          <article><span>Reservations</span><p>reservations@aureliahotel.com</p></article>
+          <article><span>General Enquiries</span><p>hello@aureliahotel.com</p></article>
+          <article><span>Phone</span><p>+1 000 000 0000</p></article>
+        </div>
+      </div>
+      <form class="form-card js-contact-form">
+        <div class="field-row">
+          <label>Your Name <input type="text" name="name" placeholder="Your Name"></label>
+          <label>Your Email <input type="email" name="email" placeholder="Your Email"></label>
+        </div>
+        <label>Subject
+          <select name="subject">
+            <option>Reservation</option>
+            <option>Rooms</option>
+            <option>Dining</option>
+            <option>Wellness</option>
+          </select>
+        </label>
+        <label>Message <textarea name="message" rows="7" placeholder="How can we help you?"></textarea></label>
+        <button class="button primary" type="submit">Send Message</button>
+        <p class="form-note" data-contact-note></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>Aurelia Hotel</strong><p>A fictional boutique hotel website for booking-flow testing.</p></div>
+    <nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="news.html">News</a></nav>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

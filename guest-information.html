@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guest Information | Aurelia Hotel</title>
+  <meta name="description" content="Enter demo guest details for an Aurelia Hotel simulated booking.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="guest-information">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span>Aurelia</span><small>Hotel</small></a>
+    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">Menu</button>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+      <a class="nav-cta" href="rooms.html">Book Now</a>
+    </nav>
+  </header>
+
+  <main class="section checkout-layout">
+    <section>
+      <p class="eyebrow">Complete Booking</p>
+      <h1>Guest Information</h1>
+      <form class="form-card js-guest-form">
+        <div class="field-row">
+          <label>First Name * <input required name="firstName" value="John"></label>
+          <label>Last Name * <input required name="lastName" value="Smith"></label>
+        </div>
+        <div class="field-row">
+          <label>Email * <input required type="email" name="email" value="john.smith@example.com"></label>
+          <label>Phone * <input required name="phone" value="+1 123 456 7890"></label>
+        </div>
+        <label>Country
+          <select name="country">
+            <option>United States</option>
+            <option>China</option>
+            <option>Singapore</option>
+            <option>United Kingdom</option>
+          </select>
+        </label>
+        <label>Special Requests <textarea name="requests" rows="4" placeholder="High floor, please."></textarea></label>
+        <label class="checkbox"><input required type="checkbox" checked> I agree to the demo booking terms and conditions.</label>
+        <button class="button primary" type="submit">Continue to Payment</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>Aurelia Hotel</strong><p>A fictional boutique hotel website for booking-flow testing.</p></div>
+    <nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="contact.html">Contact</a></nav>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

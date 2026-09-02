@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo Payment | Aurelia Hotel</title>
+  <meta name="description" content="Confirm a demo payment for an Aurelia Hotel simulated booking.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="demo-payment">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span>Aurelia</span><small>Hotel</small></a>
+    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">Menu</button>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+      <a class="nav-cta" href="rooms.html">Book Now</a>
+    </nav>
+  </header>
+
+  <main class="section checkout-layout">
+    <section>
+      <p class="eyebrow">Payment</p>
+      <h1>Demo Payment</h1>
+      <div class="demo-warning">
+        This is a demonstration payment page. No real payment will be processed, and you should not enter real card information.
+      </div>
+      <form class="form-card js-payment-form">
+        <h2>Payment Method</h2>
+        <label class="payment-option"><input type="radio" name="method" value="Demo Credit Card" checked> Demo Credit Card <span>Visa / Mastercard / Amex</span></label>
+        <label class="payment-option"><input type="radio" name="method" value="Demo PayPal"> Demo PayPal</label>
+        <label class="payment-option"><input type="radio" name="method" value="Demo Digital Wallet"> Demo Digital Wallet</label>
+        <div class="muted-panel">
+          <strong>Demo card shown for testing only</strong>
+          <p>4242 4242 4242 4242 · 12/30 · 123</p>
+        </div>
+        <button class="button primary" type="submit">Confirm Demo Booking</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>Aurelia Hotel</strong><p>A fictional boutique hotel website for booking-flow testing.</p></div>
+    <nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="contact.html">Contact</a></nav>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

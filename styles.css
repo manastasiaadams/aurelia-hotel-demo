@@ -109,7 +109,7 @@ p {
 .site-nav {
   align-items: center;
   display: flex;
-  gap: clamp(1rem, 2.5vw, 2.25rem);
+  gap: clamp(.75rem, 1.8vw, 1.55rem);
   font-size: .72rem;
   font-weight: 700;
   letter-spacing: .08em;
@@ -580,6 +580,50 @@ textarea {
   margin-top: 1rem;
 }
 
+.story-grid {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.story-grid article {
+  background: var(--soft-white);
+  border: 1px solid var(--line);
+  min-height: 230px;
+  padding: 1.5rem;
+}
+
+.story-grid span {
+  color: var(--champagne);
+  display: inline-flex;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  margin-bottom: 1.2rem;
+}
+
+.story-grid p {
+  color: var(--muted);
+  margin-top: .8rem;
+}
+
+.story-cta {
+  align-items: center;
+  background: var(--charcoal);
+  color: #fff;
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  margin: 0 auto 5.5rem;
+  max-width: 1120px;
+  padding: 3rem 6vw;
+}
+
+.story-cta h2 {
+  color: #fff;
+  max-width: 640px;
+}
+
 .narrow {
   max-width: 1040px;
 }
@@ -636,6 +680,27 @@ textarea {
   letter-spacing: .08em;
   margin-top: 1rem;
   text-transform: uppercase;
+}
+
+.news-detail h1 {
+  max-width: 840px;
+}
+
+.news-detail .date {
+  margin-top: 1rem;
+}
+
+.news-detail-image {
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  margin-top: 2rem;
+  object-fit: cover;
+  width: 100%;
+}
+
+.detail-actions {
+  margin-top: 2rem;
+  max-width: 520px;
 }
 
 .contact-layout {
@@ -801,6 +866,47 @@ textarea {
   text-align: left;
 }
 
+.empty-state {
+  padding: 1rem 0;
+}
+
+.empty-state h2 {
+  margin-bottom: .8rem;
+}
+
+.empty-state p:not(.eyebrow) {
+  color: var(--muted);
+  margin-bottom: 1.4rem;
+  max-width: 520px;
+}
+
+.booking-status-row {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-top: 1rem;
+}
+
+.booking-status-row p {
+  background: #fff;
+  border: 1px solid var(--line);
+  display: grid;
+  gap: .35rem;
+  padding: .9rem;
+}
+
+.booking-status-row strong {
+  color: var(--charcoal);
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.booking-status-row span {
+  color: var(--muted);
+}
+
 .site-footer {
   align-items: center;
   background: var(--charcoal);
@@ -858,7 +964,9 @@ textarea {
   .split-section,
   .facilities,
   .room-detail,
-  .contact-layout {
+  .contact-layout,
+  .story-grid,
+  .booking-status-row {
     grid-template-columns: 1fr;
   }
 
@@ -923,7 +1031,8 @@ textarea {
   }
 
   .section-heading,
-  .site-footer {
+  .site-footer,
+  .story-cta {
     align-items: start;
     flex-direction: column;
   }

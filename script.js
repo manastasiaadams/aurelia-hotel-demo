@@ -83,28 +83,60 @@ const rooms = [
 
 const news = [
   {
+    id: "ocean-view-suites",
     date: "20 Aug 2026",
+    category: "Rooms",
     title: "Discover Our New Ocean View Suites",
     text: "Experience luxury and comfort in newly redesigned ocean view suites.",
-    image: "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1000&q=82"
+    image: "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1000&q=82",
+    paragraphs: [
+      "Aurelia Hotel has refreshed its Ocean View Suites with a calmer palette, softer lighting and a more generous sense of arrival.",
+      "The redesign focuses on warm white textiles, champagne-toned accents and uninterrupted views across the water. Each suite now includes a dedicated lounge corner for morning coffee, quiet reading or relaxed in-room dining.",
+      "Bathrooms have been updated with rainfall showers, stone counters and softly lit mirrors, creating a retreat-like transition between the day's activities and the evening ahead.",
+      "The suites are now available for demo booking through our Rooms page, giving test users a complete journey from room discovery to simulated confirmation."
+    ]
   },
   {
+    id: "seasonal-menu",
     date: "15 Aug 2026",
+    category: "Dining",
     title: "A New Seasonal Menu at Aurelia Dining",
     text: "Our chefs have curated a new seasonal menu using the finest ingredients.",
-    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=82"
+    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=82",
+    paragraphs: [
+      "Aurelia Dining introduces a seasonal menu inspired by coastal markets, late-summer herbs and slow evenings by the sea.",
+      "The new selection includes bright vegetable plates, grilled seafood, handmade pastas and delicate desserts designed to feel indulgent without heaviness.",
+      "Guests can pair dinner with a short list of wines and zero-proof aperitifs selected to match the menu's clean, mineral and citrus notes.",
+      "This fictional update helps the demo site feel like a living hotel brand, with timely editorial content that supports discovery and booking."
+    ]
   },
   {
+    id: "relaxing-weekend",
     date: "10 Aug 2026",
+    category: "Experience",
     title: "5 Ways to Enjoy a Relaxing Weekend",
     text: "Take a break and enjoy a relaxing weekend with ocean views and slow rituals.",
-    image: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=82"
+    image: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=82",
+    paragraphs: [
+      "A weekend at Aurelia is designed around simple rituals: sleep well, eat slowly, move gently and leave space between plans.",
+      "Begin with breakfast on the terrace, then reserve a late morning spa treatment before a quiet walk along the shore.",
+      "In the afternoon, settle into the pool deck with a book or return to your room for a private balcony pause.",
+      "The best evenings here are unhurried: a seasonal dinner, a final drink, and the soft return to a room prepared for deep rest."
+    ]
   },
   {
+    id: "wellness-treatments",
     date: "06 Aug 2026",
+    category: "Wellness",
     title: "Aurelia Spa Introduces New Wellness Treatments",
     text: "Rejuvenate your body and mind with our new spa treatments.",
-    image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=82"
+    image: "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=82",
+    paragraphs: [
+      "Aurelia Spa has added a collection of restorative treatments built around breath, warmth and gentle recovery.",
+      "The menu includes mineral body wraps, aromatherapy massage and a focused sleep ritual for guests arriving after long travel days.",
+      "Each treatment begins with a short consultation so the therapist can adjust pressure, scent and pacing to the guest's preferred rhythm.",
+      "Together with the hotel's calm rooms and coastal setting, the spa program completes a slower and more restorative stay."
+    ]
   }
 ];
 
@@ -150,6 +182,21 @@ function getBooking() {
 
 function saveBooking(data) {
   localStorage.setItem("aureliaBooking", JSON.stringify(data));
+}
+
+function getSavedBooking() {
+  const saved = JSON.parse(localStorage.getItem("aureliaBooking") || "null");
+  if (!saved) return null;
+  const room = rooms.find((item) => item.id === saved.roomId) || rooms[2];
+  return getBookingWithRoom(saved, room);
+}
+
+function getBookingWithRoom(booking, room) {
+  const nights = nightsBetween(booking.checkin, booking.checkout);
+  const roomTotal = room.price * nights;
+  const taxes = Math.round(roomTotal * 0.1);
+  const service = 40;
+  return { ...booking, room, nights, roomTotal, taxes, service, total: roomTotal + taxes + service };
 }
 
 function initNav() {
@@ -285,7 +332,7 @@ function renderNews() {
         <div class="news-card-body">
           <p class="date">${item.date}</p>
           <h3>${item.title}</h3>
-          <a class="read-more" href="news.html">Read More</a>
+          <a class="read-more" href="news-detail.html?article=${item.id}">Read More</a>
         </div>
       </article>
     `).join("");
@@ -300,11 +347,32 @@ function renderNews() {
           <p class="date">${item.date}</p>
           <h2>${item.title}</h2>
           <p>${item.text}</p>
-          <a class="read-more" href="rooms.html">Read More</a>
+          <a class="read-more" href="news-detail.html?article=${item.id}">Read More</a>
         </div>
       </article>
     `).join("");
   }
+}
+
+function renderNewsDetail() {
+  const target = document.querySelector("[data-news-detail]");
+  if (!target) return;
+  const id = new URLSearchParams(window.location.search).get("article") || news[0].id;
+  const article = news.find((item) => item.id === id) || news[0];
+  document.title = `${article.title} | Aurelia Hotel`;
+  target.innerHTML = `
+    <p class="eyebrow">${article.category}</p>
+    <h1>${article.title}</h1>
+    <p class="date">${article.date}</p>
+    <img class="news-detail-image" src="${article.image}" alt="${article.title}">
+    <div class="copy-block">
+      ${article.paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}
+    </div>
+    <div class="field-row detail-actions">
+      <a class="button secondary" href="news.html">Back to News</a>
+      <a class="button primary" href="rooms.html">Explore Rooms</a>
+    </div>
+  `;
 }
 
 function renderSummary() {
@@ -346,7 +414,18 @@ function initPaymentForm() {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const method = new FormData(form).get("method") || "Demo Credit Card";
+    const booking = getBooking();
     localStorage.setItem("aureliaPayment", JSON.stringify({ method, demoOnly: true }));
+    saveBooking({
+      roomId: booking.room.id,
+      checkin: booking.checkin,
+      checkout: booking.checkout,
+      guests: booking.guests,
+      orderNumber: booking.orderNumber,
+      bookingStatus: "Confirmed",
+      paymentStatus: "Demo Paid",
+      confirmedAt: new Date().toISOString()
+    });
     window.location.href = "booking-confirmation.html";
   });
 }
@@ -366,8 +445,49 @@ function renderConfirmation() {
       <p><strong>Total</strong><br>${currency.format(booking.total)}</p>
     </div>
     <div class="field-row">
-      <a class="button secondary" href="booking-summary.html">View Booking</a>
+      <a class="button secondary" href="my-booking.html">My Booking</a>
       <a class="button primary" href="index.html">Back to Home</a>
+    </div>
+  `;
+}
+
+function renderMyBooking() {
+  const target = document.querySelector("[data-my-booking]");
+  if (!target) return;
+  const booking = getSavedBooking();
+
+  if (!booking) {
+    target.innerHTML = `
+      <div class="empty-state">
+        <p class="eyebrow">No Demo Booking</p>
+        <h2>No booking saved yet</h2>
+        <p>Browse rooms and complete the demo checkout flow to see your saved stay here.</p>
+        <a class="button primary" href="rooms.html">Browse Rooms</a>
+      </div>
+    `;
+    return;
+  }
+
+  const payment = JSON.parse(localStorage.getItem("aureliaPayment") || "null");
+  const paymentStatus = booking.paymentStatus || (payment ? "Demo Paid" : "Draft");
+  target.innerHTML = `
+    <div class="summary-room">
+      <img src="${booking.room.image}" alt="${booking.room.name}">
+      <div>
+        <p class="eyebrow">${booking.bookingStatus || "Saved Demo Booking"}</p>
+        <h2>${booking.room.name}</h2>
+        <p>${formatDate(booking.checkin)} to ${formatDate(booking.checkout)} · ${booking.nights} Nights · ${booking.guests}</p>
+      </div>
+      <strong>${currency.format(booking.total)}</strong>
+    </div>
+    <div class="booking-status-row">
+      <p><strong>Booking Number</strong><span>${booking.orderNumber}</span></p>
+      <p><strong>Payment Status</strong><span>${paymentStatus}</span></p>
+      <p><strong>Demo Notice</strong><span>No real payment was collected.</span></p>
+    </div>
+    <div class="field-row">
+      <a class="button secondary" href="booking-summary.html">View Summary</a>
+      <a class="button primary" href="rooms.html">Book Another Room</a>
     </div>
   `;
 }
@@ -388,8 +508,10 @@ initBookingForms();
 renderRooms();
 renderRoomDetail();
 renderNews();
+renderNewsDetail();
 renderSummary();
 initGuestForm();
 initPaymentForm();
 renderConfirmation();
+renderMyBooking();
 initContactForm();

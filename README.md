@@ -1,6 +1,6 @@
 # Aurelia Hotel Demo
 
-A pure HTML, CSS and JavaScript boutique hotel demo site built for GitHub Pages.
+A pure HTML, CSS and JavaScript boutique hotel demo site built for GitHub Pages. https://manastasiaadams.github.io/aurelia-hotel-demo/
 
 ## Pages
 
